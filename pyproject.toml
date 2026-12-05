@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "c2c_engine"
+version = "0.1.0"
+description = "C2C Unifying Engine for multi-view retrieval, semantic IDs, and comparable-based pricing"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "qdrant-client>=1.16.0",
+    "torch",
+    "transformers",
+    "pillow",
+    "numpy",
+    "scikit-learn",
+    "rank-bm25",
+    "typer",
+    "pyyaml",
+    "pandas",
+    "rich",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "types-PyYAML",
+]
+
+[project.scripts]
+c2c = "c2c_engine.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/c2c_engine"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

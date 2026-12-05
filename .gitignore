@@ -1,0 +1,22 @@
+# Environments & Python artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Tool & embedding caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.cache/
+
+# Local datasets, scraped media, and generated reports
+data/
+reports/
+
+# Internal agent / workspace files
+.agents/
+GEMINI.md
